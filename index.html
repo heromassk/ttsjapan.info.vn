@@ -1,0 +1,1027 @@
+<title>TTS JAPAN — Giọng đọc tiếng Nhật cho kênh YouTube của bạn</title>
+<style>
+  :root{
+    --paper:#F3EFE6;
+    --paper-2:#EDE6D6;
+    --ink:#211D18;
+    --ink-soft:#453D30;
+    --ink-faint:#8A8071;
+    --seal:#AE3A2C;
+    --seal-strong:#8A2C21;
+    --seal-tint:#F3E2DD;
+    --indigo:#2B4353;
+    --indigo-soft:#3E5C6E;
+    --gold:#9C8148;
+    --line:#DCD1B8;
+    --line-soft:#E7DEC9;
+    --surface:#FFFDF9;
+    --surface-raised:#FFFFFF;
+    --ring: rgba(174,58,44,.35);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#161310;
+      --paper-2:#1C1814;
+      --ink:#EEE6D6;
+      --ink-soft:#D6CBB0;
+      --ink-faint:#8B8270;
+      --seal:#DD6B57;
+      --seal-strong:#EB8672;
+      --seal-tint:#3A241F;
+      --indigo:#8FB2C4;
+      --indigo-soft:#6E93A8;
+      --gold:#D3B678;
+      --line:#332C22;
+      --line-soft:#2A241C;
+      --surface:#1D1914;
+      --surface-raised:#211C17;
+      --ring: rgba(221,107,87,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#161310; --paper-2:#1C1814; --ink:#EEE6D6; --ink-soft:#D6CBB0; --ink-faint:#8B8270;
+    --seal:#DD6B57; --seal-strong:#EB8672; --seal-tint:#3A241F; --indigo:#8FB2C4; --indigo-soft:#6E93A8;
+    --gold:#D3B678; --line:#332C22; --line-soft:#2A241C; --surface:#1D1914; --surface-raised:#211C17;
+    --ring: rgba(221,107,87,.35);
+  }
+  :root[data-theme="light"]{
+    --paper:#F3EFE6; --paper-2:#EDE6D6; --ink:#211D18; --ink-soft:#453D30; --ink-faint:#8A8071;
+    --seal:#AE3A2C; --seal-strong:#8A2C21; --seal-tint:#F3E2DD; --indigo:#2B4353; --indigo-soft:#3E5C6E;
+    --gold:#9C8148; --line:#DCD1B8; --line-soft:#E7DEC9; --surface:#FFFDF9; --surface-raised:#FFFFFF;
+    --ring: rgba(174,58,44,.35);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1100px 560px at 82% -8%, color-mix(in srgb, var(--seal) 7%, transparent), transparent 62%),
+      var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic",Arial,sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--seal);color:var(--surface);}
+  img,svg{display:block;max-width:100%;}
+
+  .display{
+    font-family:"Iowan Old Style","Palatino Linotype","Hiragino Mincho ProN","Yu Mincho",Georgia,"Noto Serif",serif;
+    text-wrap:balance;
+  }
+
+  a{color:var(--indigo);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--seal); outline-offset:3px; border-radius:2px;}
+
+  .wrap{max-width:1040px;margin:0 auto;padding:0 32px;}
+  .col{max-width:620px;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .topbar-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); }
+  .brand-mark{
+    width:30px; height:30px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--seal); color:#FBF3EA;
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:15px;
+    border-radius:6px;
+  }
+  .brand-name{ font-weight:700; font-size:15px; letter-spacing:.01em; }
+  .topnav{ display:flex; align-items:center; gap:28px; }
+  .topnav a:not(.btn){
+    color:var(--ink-soft); text-decoration:none; font-size:14px; font-weight:500;
+  }
+  .topnav a:not(.btn):hover{ color:var(--ink); }
+  .topnav .btn{ padding:9px 18px; font-size:14px; }
+  @media (max-width:720px){ .topnav a.hide-mobile{ display:none; } }
+
+  /* ---------- Eyebrow / labels ---------- */
+  .eyebrow{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;
+    font-size:13.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--seal);
+    display:flex;align-items:center;gap:10px;
+    font-weight:700;
+  }
+  .eyebrow::before{content:"";width:20px;height:1px;background:var(--seal);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:44px 0 32px;
+    overflow:hidden;
+  }
+  .hero-kanji{
+    position:absolute;
+    top:-4%; right:-2%;
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:min(360px, 34vw);
+    line-height:1;
+    color:var(--seal);
+    opacity:.06;
+    pointer-events:none;
+    user-select:none;
+  }
+  .hero-inner{ position:relative; max-width:660px; }
+  .hero h1{
+    font-size:clamp(36px,5vw,54px);
+    line-height:1.14;
+    margin:20px 0 0;
+    font-weight:600;
+    letter-spacing:-.015em;
+  }
+  .hero h1 em{ font-style:normal; color:var(--seal); }
+  .hero p.lede{
+    max-width:540px;
+    font-size:18px;
+    color:var(--ink-soft);
+    margin:22px 0 0;
+  }
+  .hero .cta-row{
+    margin-top:28px;
+    display:flex; gap:16px; flex-wrap:wrap; align-items:center;
+  }
+  .trust-row{
+    margin-top:18px;
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .trust-row .dot{ width:4px;height:4px;border-radius:50%;background:var(--gold); flex:none; }
+  .trust-row span:not(.dot){ display:inline-flex; align-items:center; gap:7px; }
+  .trust-row span:not(.dot)::before{ content:"✓"; color:var(--seal); font-weight:700; font-size:11px; }
+
+  .btn{
+    font-family:inherit;
+    font-size:15px;
+    font-weight:600;
+    padding:14px 24px;
+    border-radius:8px;
+    border:1px solid transparent;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .16s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn:active{transform:translateY(0);}
+  .btn-seal{ background:var(--seal); color:#FCF3EA; box-shadow:0 1px 2px rgba(0,0,0,.12); }
+  .btn-seal:hover{ background:var(--seal-strong); }
+  .btn-ghost{ background:var(--surface); border-color:var(--line); color:var(--ink); }
+  .btn-ghost:hover{ background:var(--paper-2); border-color:var(--gold); }
+  .btn-lg{
+    font-size:17px;
+    padding:18px 34px;
+    border-radius:9px;
+    box-shadow:0 16px 30px -14px var(--ring), 0 2px 4px rgba(0,0,0,.1);
+  }
+  .btn-lg:hover{ transform:translateY(-2px); box-shadow:0 20px 36px -14px var(--ring), 0 2px 4px rgba(0,0,0,.1); }
+
+  /* waveform */
+  .wave-panel{
+    margin-top:22px;
+    background:var(--surface-raised);
+    border:1px solid var(--line-soft);
+    border-radius:12px;
+    padding:20px 22px 16px;
+    box-shadow:0 1px 3px rgba(20,16,10,.09), 0 10px 26px -14px rgba(20,16,10,.22);
+  }
+  .wave-label{
+    font-family:ui-monospace,monospace; font-size:11px; letter-spacing:.08em;
+    color:var(--ink-faint); text-transform:uppercase; margin-bottom:10px;
+  }
+  canvas#wave{ display:block; width:100%; height:56px; }
+
+  /* ---------- Sections ---------- */
+  section{padding:36px 0;}
+  .section-head{ margin-bottom:22px; }
+  h2.section-title{
+    max-width:none;
+    font-size:clamp(24px,3vw,32px);
+    margin:8px 0 8px;
+    font-weight:600;
+    letter-spacing:-.01em;
+  }
+  .section-sub{color:var(--ink-soft); font-size:16px; margin:0; max-width:640px;}
+
+  /* feature grid — individual elevated cards, not a joined hairline table */
+  .grid2{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+  }
+  .feature{
+    background:var(--surface-raised);
+    border:1px solid var(--line-soft);
+    border-radius:12px;
+    padding:22px 22px 20px;
+    box-shadow:0 1px 3px rgba(20,16,10,.09), 0 10px 26px -14px rgba(20,16,10,.22);
+    transition:box-shadow .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  .feature:hover{
+    border-color:var(--line);
+    box-shadow:0 14px 28px -18px rgba(20,16,10,.28);
+    transform:translateY(-2px);
+  }
+  .feature.bonus{
+    background:linear-gradient(165deg, color-mix(in srgb, var(--gold) 12%, var(--surface-raised)), var(--surface-raised));
+    border-color:color-mix(in srgb, var(--gold) 45%, var(--line-soft));
+  }
+  .feature .hanko{
+    display:inline-flex;
+    align-items:center; justify-content:center;
+    width:40px; height:40px;
+    border:1.5px solid var(--seal);
+    color:var(--seal);
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:19px;
+    border-radius:7px;
+    margin-bottom:12px;
+    background:var(--seal-tint);
+  }
+  .feature:nth-child(3n-1) .hanko{ transform:rotate(-2deg); }
+  .feature:nth-child(3n) .hanko{
+    border-color:var(--indigo); color:var(--indigo); transform:rotate(1.5deg);
+    background:color-mix(in srgb, var(--indigo) 12%, var(--surface-raised));
+  }
+  .feature .eyebrow-tag{
+    display:inline-block;
+    font-family:ui-monospace,monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+    margin-bottom:12px;
+    padding:5px 10px;
+    border:1px solid color-mix(in srgb, var(--gold) 50%, var(--line-soft));
+    border-radius:6px;
+  }
+  .feature h3{ margin:0 0 9px; font-size:17px; font-weight:700; line-height:1.32; letter-spacing:-.005em; }
+  .feature p{ margin:0; color:var(--ink-soft); font-size:14.5px; line-height:1.6; }
+  @media (max-width:860px){ .grid2{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:600px){ .grid2{grid-template-columns:1fr;} }
+
+  /* flow */
+  .flow{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+  }
+  .flow-step{
+    position:relative;
+    background:var(--surface-raised);
+    border:1px solid var(--line-soft);
+    border-radius:12px;
+    padding:20px 18px;
+  }
+  .flow-step .flow-num{
+    font-family:ui-monospace,monospace;
+    font-size:13px; font-weight:700;
+    color:var(--seal);
+    background:var(--seal-tint);
+    width:26px;height:26px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:12px;
+  }
+  .flow-step h4{margin:0 0 8px; font-size:15.5px; font-weight:700;}
+  .flow-step p{margin:0; color:var(--ink-soft); font-size:14px; line-height:1.55;}
+  .flow-arrow{
+    display:none;
+    position:absolute; right:-20px; top:50%; transform:translateY(-50%);
+    color:var(--line); font-size:16px; z-index:1;
+  }
+  @media (min-width:601px){ .flow-step:not(:last-child) .flow-arrow{ display:block; } }
+  @media (max-width:860px){ .flow{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:600px){ .flow{grid-template-columns:1fr;} }
+
+  /* pricing comparison table */
+  .tablewrap{
+    overflow-x:auto;
+    border:1px solid var(--line-soft);
+    border-radius:12px;
+    background:var(--surface-raised);
+    box-shadow:0 1px 3px rgba(20,16,10,.09), 0 10px 26px -14px rgba(20,16,10,.22);
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14.5px;
+    min-width:740px;
+  }
+  thead th{
+    text-align:left;
+    font-family:ui-monospace,monospace;
+    font-size:11px;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--ink);
+    padding:16px 20px;
+    background:var(--paper-2);
+    border-bottom:1px solid var(--line-soft);
+  }
+  thead th:first-child{ border-top-left-radius:12px; }
+  thead th:last-child{ border-top-right-radius:12px; }
+  tbody td{
+    padding:16px 20px;
+    border-bottom:1px solid var(--line-soft);
+    font-variant-numeric:tabular-nums;
+    color:var(--ink);
+    font-weight:500;
+  }
+  tbody td:first-child{ color:var(--ink); font-weight:700; }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even):not(.highlight) td{ background:color-mix(in srgb, var(--paper-2) 55%, var(--surface-raised)); }
+  tbody tr.highlight td{
+    background:linear-gradient(90deg, var(--seal-tint), color-mix(in srgb, var(--seal) 4%, var(--surface-raised)));
+    font-weight:700;
+    color:var(--ink);
+  }
+  .tag{
+    display:inline-block;
+    font-family:ui-monospace,monospace;
+    font-size:10.5px;
+    font-weight:700;
+    padding:3px 8px;
+    border-radius:5px;
+    background:var(--seal);
+    color:#FCF3EA;
+    margin-left:8px;
+    vertical-align:middle;
+    letter-spacing:.03em;
+  }
+  .table-foot{
+    padding:16px 20px 18px;
+    border-top:1px solid var(--line-soft);
+    background:var(--paper-2);
+    border-bottom-left-radius:12px;
+    border-bottom-right-radius:12px;
+  }
+  .table-foot p{ font-size:12.5px; color:var(--ink-faint); margin:0 0 6px; line-height:1.55; }
+  .table-foot p:last-child{ margin-bottom:0; }
+
+  /* stage bar — giá tăng dần theo mốc số người mua */
+  .stage-bar{
+    display:grid;
+    grid-template-columns:1fr auto 1fr auto 1fr;
+    grid-template-rows:auto auto;
+    align-items:stretch;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .stage-box{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    background:var(--surface-raised);
+    border:1px solid var(--line-soft);
+    border-radius:12px;
+    padding:16px 18px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .stage-box.is-active{
+    border-color:var(--seal);
+    background:linear-gradient(165deg, var(--seal-tint), var(--surface-raised));
+    box-shadow:0 1px 3px rgba(20,16,10,.09), 0 10px 26px -14px rgba(20,16,10,.22);
+  }
+  .stage-label{ font-family:ui-monospace,monospace; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); font-weight:700; }
+  .stage-box.is-active .stage-label{ color:var(--seal); }
+  .stage-range{ font-size:15px; color:var(--ink-soft); margin:7px 0 9px; }
+  .stage-price{ font-family:ui-monospace,monospace; font-size:25px; font-weight:700; color:var(--ink); }
+  .stage-box.is-active .stage-price{ color:var(--seal-strong); }
+  .stage-tag{
+    display:inline-block; margin-top:10px;
+    font-family:ui-monospace,monospace; font-size:12px; font-weight:700; letter-spacing:.05em;
+    padding:5px 12px; border-radius:5px; background:var(--seal); color:#FCF3EA;
+  }
+  .stage-arrow{ display:flex; align-items:center; color:var(--line); font-size:16px; flex:none; }
+
+  /* lớp phủ xám cho giai đoạn chưa mở — GIÁ giữ rõ nét để khách thấy mốc tiếp theo */
+  .stage-box.is-locked{ background:var(--paper-2); }
+  .stage-box.is-locked .stage-label,
+  .stage-box.is-locked .stage-range{ opacity:.65; }
+  .stage-box.is-locked .stage-price{ opacity:.9; }
+  .stage-lock-overlay{
+    position:absolute; top:8px; right:8px; left:auto; bottom:auto; inset:auto;
+    display:flex; align-items:center; justify-content:center;
+    z-index:1;
+  }
+  .stage-lock-badge{
+    font-family:ui-monospace,monospace; font-size:9.5px; font-weight:700; letter-spacing:.05em;
+    padding:3px 8px; border-radius:5px;
+    background:var(--ink-faint); color:var(--surface); opacity:.9;
+  }
+
+  /* thanh tiến trình số người đã mua — chạy full bề rộng cả 3 ô, đếm dồn không dừng ở mốc */
+  .stage-track{
+    position:relative;
+    height:30px;
+    background:var(--paper-2);
+    border:1px solid var(--line-soft);
+    border-radius:999px;
+    overflow:hidden;
+    box-shadow:inset 0 1px 3px rgba(20,16,10,.10);
+  }
+  .stage-track-fill{
+    position:absolute; inset:0 auto 0 0;
+    background:linear-gradient(90deg, var(--seal), var(--gold));
+    border-radius:999px;
+    transition:width 1.6s cubic-bezier(.16,.8,.3,1);
+    box-shadow:0 0 10px 1px color-mix(in srgb, var(--gold) 55%, transparent);
+  }
+  .stage-track-fill::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+    width:40%;
+    animation:stage-shimmer 1.8s ease-in-out infinite;
+  }
+  @keyframes stage-shimmer{
+    0%{ transform:translateX(-100%); }
+    100%{ transform:translateX(250%); }
+  }
+  .stage-track-label{
+    position:relative; z-index:3;
+    height:100%;
+    display:flex; align-items:center; justify-content:center; gap:5px;
+    font-size:12.5px; color:var(--ink); font-weight:700;
+  }
+  .stage-track-label b.stage-count{ font-family:ui-monospace,monospace; font-size:14px; color:var(--seal-strong); }
+  .stage-note{ font-size:12.5px; color:var(--ink-faint); margin:0 0 20px; text-align:center; }
+  @media (max-width:700px){
+    .stage-bar{ grid-template-columns:1fr; grid-template-rows:none; }
+    .stage-bar .stage-box, .stage-bar .stage-track{ grid-column:1 !important; grid-row:auto !important; }
+    .stage-arrow{ display:none; }
+  }
+
+  /* pricing card */
+  .price-card{
+    background:var(--surface-raised);
+    border:1px solid var(--line-soft);
+    border-radius:16px;
+    padding:32px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:28px;
+    flex-wrap:wrap;
+    box-shadow:0 24px 48px -30px rgba(20,16,10,.32), 0 1px 2px rgba(0,0,0,.05);
+  }
+  .price-card::before{ content:none; }
+  .price-left{ display:flex; flex-direction:column; }
+  .price-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:ui-monospace,monospace; font-size:11px; font-weight:700; letter-spacing:.06em;
+    color:var(--seal); text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .price-card .amount{
+    font-family:ui-monospace,monospace;
+    font-size:46px;
+    font-weight:700;
+    color:var(--ink);
+    line-height:1;
+    letter-spacing:-.01em;
+  }
+  .price-card .amount .cur{ color:var(--seal); }
+  .price-card .amount sup{ font-size:15px; color:var(--ink-faint); font-weight:500; margin-left:8px;}
+  .price-card ul{ list-style:none; padding:0; margin:16px 0 0; display:flex; flex-direction:column; gap:7px; }
+  .price-card li{
+    font-size:14.5px; color:var(--ink-soft);
+    padding-left:24px; position:relative;
+  }
+  .price-card li::before{
+    content:"✓"; position:absolute; left:0; top:0;
+    color:var(--seal); font-weight:700; font-size:13px;
+  }
+  .price-right{ display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+  .price-right .fineprint{ font-size:12.5px; color:var(--ink-faint); max-width:220px; }
+
+  /* contact / download */
+  .cta-panel{
+    position:relative;
+    background:linear-gradient(155deg, var(--indigo), var(--indigo-soft));
+    color:#F2ECDD;
+    padding:36px 40px;
+    border-radius:16px;
+    display:flex; justify-content:space-between; align-items:center; gap:32px; flex-wrap:wrap;
+    box-shadow:0 24px 48px -30px rgba(20,16,10,.4);
+    overflow:hidden;
+  }
+  .cta-panel::after{
+    content:"契";
+    position:absolute; right:-10px; bottom:-40px;
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+    font-size:220px; line-height:1;
+    color:#fff; opacity:.05; pointer-events:none;
+  }
+  .cta-panel h3{ margin:0 0 10px; font-size:25px; font-family:inherit; position:relative;}
+  .cta-panel p{ margin:0; color:#CFDCE1; max-width:440px; font-size:15px; position:relative;}
+  .cta-panel .btn-seal{ background:var(--seal); position:relative; }
+
+  footer{
+    padding:40px 0 56px;
+    border-top:1px solid var(--line-soft);
+    margin-top:0;
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px;
+    color:var(--ink-faint);
+    font-size:13px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .btn, .feature{transition:none;}
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity .7s cubic-bezier(.16,.8,.3,1), transform .7s cubic-bezier(.16,.8,.3,1);
+    transition-delay:var(--reveal-delay, 0s);
+  }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+  }
+</style>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">声</span>
+      <span class="brand-name">TTS JAPAN</span>
+    </a>
+    <nav class="topnav">
+      <a class="hide-mobile" href="#tinh-nang">Tính năng</a>
+      <a class="hide-mobile" href="#tai-app">Giá</a>
+      <a class="hide-mobile" href="#lien-he">Liên hệ</a>
+      <a class="btn btn-seal" href="https://github.com/heromassk/tts-japan-releases/releases/download/v1.0/TTS_JAPAN_Setup.exe" rel="noopener">Tải app</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="hero-kanji">声</div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <p class="eyebrow">Phần mềm giọng đọc tiếng Nhật</p>
+      <h1 class="display">Giọng Nhật tự nhiên cho kênh của bạn — <em>mua một lần, dùng vĩnh viễn.</em></h1>
+      <p class="lede">TTS JAPAN là app cài thẳng lên máy, chuyển văn bản tiếng Nhật thành giọng đọc tự nhiên, tự khớp hình theo từng cảnh, tự lưu file đúng nơi bạn cần. Không thuê bao, không giới hạn ký tự, không cần Internet sau khi kích hoạt.</p>
+      <div class="cta-row">
+        <a class="btn btn-seal btn-lg" href="https://github.com/heromassk/tts-japan-releases/releases/download/v1.0/TTS_JAPAN_Setup.exe" rel="noopener">↓ Tải app ngay</a>
+      </div>
+      <div class="trust-row">
+        <span>Không thuê bao</span><span class="dot"></span>
+        <span>Offline sau kích hoạt</span><span class="dot"></span>
+        <span>Kích hoạt trong vài phút</span>
+      </div>
+      <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--ink-soft);">App được thiết kế riêng dành cho tiếng Nhật. Tiếng Hàn &amp; tiếng Trung đã phát triển xong, đang trong giai đoạn kiểm tra độ tự nhiên của giọng đọc trước khi phát hành — khách đã mua sẽ được <b style="color:var(--ink);">cập nhật miễn phí</b> ngay khi hoàn tất.</p>
+      <p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:var(--ink-soft);">Nếu bạn đang sống ở Nhật và muốn thanh toán bằng tài khoản ngân hàng Nhật, liên hệ Zalo <a href="https://zalo.me/0987090293" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700;">0987 090 293</a> hoặc TikTok <a href="https://www.tiktok.com/@ytbvietkieu" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700;">@ytbvietkieu</a>.</p>
+    </div>
+    <div class="wave-panel">
+      <div class="wave-label">Xem trước giọng đọc</div>
+      <canvas id="wave" aria-hidden="true"></canvas>
+    </div>
+  </div>
+</div>
+
+<section id="tinh-nang">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Vì sao chọn TTS JAPAN</p>
+      <h2 class="section-title">Một lần trả tiền, dùng cho mọi video sau này</h2>
+      <p class="section-sub">Các dịch vụ TTS đám mây tính phí theo tháng và theo từng ký tự. TTS JAPAN chạy ngay trên máy của bạn — trả một lần, không giới hạn số video, số ký tự, hay số kênh.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="feature">
+        <div class="hanko">字</div>
+        <h3>Phụ đề không bao giờ cắt giữa chữ</h3>
+        <p>Phụ đề đứt giữa một từ là lỗi khán giả bản xứ để ý ngay và phản ứng gay gắt trong comment. App tự ngắt dòng đúng ranh giới từ/trợ từ, không bao giờ cắt nửa chừng.</p>
+      </div>
+      <div class="feature">
+        <div class="hanko">音</div>
+        <h3>Kiểm tra chính tả theo ngữ cảnh</h3>
+        <p>Đọc sai kanji đa âm là lỗi khiến video mất uy tín ngay từ câu đầu. Hệ thống hiểu nội dung để chọn đúng cách đọc theo văn cảnh, bắt lỗi trước khi bạn tạo giọng — không đọc máy móc theo mặt chữ.</p>
+      </div>
+      <div class="feature">
+        <div class="hanko">図</div>
+        <h3>Tự động khớp hình với audio</h3>
+        <p>Mỗi cảnh tự ghép đúng ảnh với đúng đoạn giọng đọc theo thứ tự kịch bản — không phải kéo thả tay từng cảnh một.</p>
+      </div>
+      <div class="feature">
+        <div class="hanko">保</div>
+        <h3>Tự động lưu đúng thư mục yêu cầu</h3>
+        <p>File audio, phụ đề xuất thẳng vào thư mục bạn chỉ định — không phải gom nhặt từng file rải rác sau khi tạo.</p>
+      </div>
+      <div class="feature">
+        <div class="hanko">訳</div>
+        <h3>Xuất phụ đề tiếng Việt theo từng cảnh</h3>
+        <p>Có bản phụ đề tiếng Việt riêng để dựng video theo từng cảnh, tiện đối chiếu khi cắt ghép mà không cần hiểu tiếng Nhật.</p>
+      </div>
+      <div class="feature bonus">
+        <div class="eyebrow-tag">Tặng kèm</div>
+        <h3>CapCut FX Randomizer</h3>
+        <p>Công cụ rời đi kèm gói: tự động áp hiệu ứng chuyển cảnh ngẫu nhiên vào project CapCut, không lặp trong nhiều cảnh liên tiếp — video đỡ đơn điệu mà không cần tự chọn tay từng chỗ cắt.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;padding:20px 24px;background:var(--surface-raised);border:1px solid var(--line-soft);border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;">
+      <div style="font-family:ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);">Cấu hình tối thiểu</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px 28px;font-size:13.5px;color:var(--ink-soft);">
+        <span><b style="color:var(--ink);">OS:</b> Windows 10/11</span>
+        <span><b style="color:var(--ink);">CPU:</b> Core i5 trở lên</span>
+        <span><b style="color:var(--ink);">RAM:</b> 8GB trở lên</span>
+        <span><b style="color:var(--ink);">Ổ cứng trống:</b> 5-10GB</span>
+        <span><b style="color:var(--ink);">GPU:</b> không bắt buộc — có card đồ hoạ rời thì tạo voice nhanh hơn</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Quy trình sử dụng</p>
+      <h2 class="section-title">Từ kịch bản đến giọng đọc, 4 bước</h2>
+    </div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <h4>Viết kịch bản tiếng Nhật</h4>
+        <p>Viết nội dung video như bình thường — bất kỳ chủ đề nào.</p>
+        <span class="flow-arrow">→</span>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <h4>Phân cảnh phù hợp</h4>
+        <p>Tách kịch bản thành từng cảnh vừa vặn, dễ quản lý ảnh minh hoạ cho từng đoạn.</p>
+        <span class="flow-arrow">→</span>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <h4>Dán vào app, chọn giọng</h4>
+        <p>Chọn giọng có sẵn hoặc giọng bạn đã tự train, bấm tạo audio.</p>
+        <span class="flow-arrow">→</span>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <h4>Lấy audio + phụ đề</h4>
+        <p>Dựng video ngay với file WAV và SRT xuất sẵn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">So với dịch vụ đám mây</p>
+      <h2 class="section-title">Không trả phí mỗi tháng, không tính theo ký tự</h2>
+      <p class="section-sub">Giá công bố chính thức của từng dịch vụ, quy đổi theo tỷ giá ~26.500đ/USD (8/2026) — TTS JAPAN không thu phí định kỳ nào sau khi mua.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Dịch vụ</th><th>Chất lượng giọng</th><th>Kiểu tính phí</th><th>Mỗi 1 triệu ký tự</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ElevenLabs</td><td>Rất tự nhiên, giàu cảm xúc</td><td>Gói tháng (quy đổi)</td><td>~3.180.000đ – 5.830.000đ</td></tr>
+          <tr><td>Google Cloud TTS</td><td>Trung bình → cao tuỳ gói</td><td>Theo ký tự</td><td>105.000đ – 795.000đ</td></tr>
+          <tr><td>OpenAI TTS</td><td>Khá tự nhiên</td><td>Theo ký tự</td><td>400.000đ – 795.000đ</td></tr>
+          <tr><td>Azure Speech</td><td>Trung bình → khá</td><td>Theo ký tự</td><td>425.000đ – 585.000đ</td></tr>
+          <tr class="highlight"><td>TTS JAPAN <span class="tag">MUA 1 LẦN</span></td><td>Tự nhiên, có thể tự train giọng riêng</td><td>Một lần duy nhất</td><td>Trả một lần, dùng cho mọi ký tự về sau</td></tr>
+        </tbody>
+      </table>
+      <div class="table-foot">
+        <p>* Khoảng giá của Google/OpenAI/Azure đến từ việc mỗi hãng bán nhiều tier chất lượng giọng khác nhau (giọng thường → giọng HD cao cấp), mỗi tier một mức giá cố định riêng trên mỗi ký tự — KHÔNG phải giá tăng theo số lượng dùng. Dùng tier nào trả đúng giá tier đó.</p>
+        <p>* ElevenLabs tính theo credit/tháng, không bán lẻ theo ký tự — số quy đổi ước tính từ hạn mức gói Creator ($22, ~100.000 ký tự/tháng) và Scale ($330, ~2 triệu ký tự/tháng).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tai-app">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Giá &amp; những gì bạn nhận được</p>
+      <h2 class="section-title">Trọn gói, không phát sinh</h2>
+    </div>
+    <div class="stage-bar" id="stageBar">
+      <div class="stage-box is-active" id="stageBox1" style="grid-column:1;grid-row:1;">
+        <div class="stage-label">Giai đoạn 1</div>
+        <div class="stage-range" id="stageRange1">0 – 100 người mua</div>
+        <div class="stage-price" id="stagePrice1">499.000đ</div>
+        <div class="stage-tag" id="stageTag1">ĐANG MỞ</div>
+      </div>
+      <div class="stage-arrow" style="grid-column:2;grid-row:1;">→</div>
+      <div class="stage-box is-locked" id="stageBox2" style="grid-column:3;grid-row:1;">
+        <div class="stage-lock-overlay" id="stageLock2"><span class="stage-lock-badge">CHƯA MỞ</span></div>
+        <div class="stage-label">Giai đoạn 2</div>
+        <div class="stage-range" id="stageRange2">101 – 500 người</div>
+        <div class="stage-price" id="stagePrice2">699.000đ</div>
+      </div>
+      <div class="stage-arrow" style="grid-column:4;grid-row:1;">→</div>
+      <div class="stage-box is-locked" id="stageBox3" style="grid-column:5;grid-row:1;">
+        <div class="stage-lock-overlay" id="stageLock3"><span class="stage-lock-badge">CHƯA MỞ</span></div>
+        <div class="stage-label">Giai đoạn 3</div>
+        <div class="stage-range" id="stageRange3">Từ 501 người</div>
+        <div class="stage-price" id="stagePrice3">899.000đ</div>
+      </div>
+      <div class="stage-track" role="progressbar" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0" data-count="0" style="grid-column:1 / -1;grid-row:2;">
+        <div class="stage-track-fill" style="width:0%"></div>
+        <div class="stage-track-label">🔥 <b class="stage-count">0</b> người đã mua — số đếm tiếp tục tăng qua từng giai đoạn</div>
+      </div>
+    </div>
+    <p class="stage-note">Giá tăng dần theo từng mốc số người đã mua — mua càng sớm giá càng thấp, không giảm lại.</p>
+    <div class="price-card">
+      <div class="price-left">
+        <div class="price-badge">Mua một lần <span class="tag" id="priceBadgeStage" style="margin-left:6px;">GIAI ĐOẠN 1</span></div>
+        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+          <span id="priceStruck" style="font-family:ui-monospace,monospace;font-size:20px;color:var(--ink-faint);text-decoration:line-through;">899.000đ</span>
+          <div class="amount"><span class="cur" id="priceCurrent">499.000</span>đ<sup>/ vĩnh viễn</sup></div>
+        </div>
+        <ul>
+          <li>Bộ cài app TTS JAPAN (Windows)</li>
+          <li>Video hướng dẫn sử dụng toàn bộ tính năng</li>
+          <li>Video hướng dẫn tự train giọng đọc riêng</li>
+          <li>File mẫu để tự luyện giọng đọc riêng</li>
+          <li>Prompt phân cảnh + dòng đọc chuẩn kèm sẵn</li>
+          <li>Tặng kèm công cụ CapCut FX Randomizer</li>
+          <li>Key kích hoạt khoá theo máy, dùng vĩnh viễn</li>
+          <li>Vào nhóm Zalo hỗ trợ riêng cho người dùng app, đồng hành cùng phát triển kênh</li>
+        </ul>
+      </div>
+      <div class="price-right">
+        <a class="btn btn-seal btn-lg" href="https://github.com/heromassk/tts-japan-releases/releases/download/v1.0/TTS_JAPAN_Setup.exe" rel="noopener">↓ Tải bộ cài (GitHub)</a>
+        <p class="fineprint">Cài đặt free, chỉ trả tiền khi kích hoạt. Xem cách chuyển khoản ở bước tiếp theo trong app.</p>
+        <p class="fineprint" style="margin-top:8px;">Cấu hình tối thiểu: Windows 10/11, CPU Core i5, RAM 8GB, trống ổ cứng 5-10GB. Không bắt buộc GPU — nếu có card đồ hoạ rời thì thời gian tạo voice sẽ nhanh hơn.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;padding:18px 22px;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:12px;font-size:13.5px;color:var(--ink-soft);line-height:1.7;">
+      <b style="color:var(--ink);">Lưu ý:</b> trước giờ app này chỉ dùng nội bộ. Với nhiều nhu cầu và cách dùng khác nhau của mỗi người, có thể chưa test được hết mọi vấn đề của app. Vì vậy sau khi dùng, nếu gặp bất kỳ vấn đề gì cứ nhắn cho admin hoặc nhóm sử dụng app (sẽ được thêm vào nhóm sau khi mua) — admin sẽ tổng hợp, sửa và gửi file cập nhật cho mọi người.
+    </div>
+  </div>
+</section>
+
+<section id="lien-he">
+  <div class="wrap">
+    <div class="cta-panel">
+      <div>
+        <h3 class="display">Mua app hoặc cần hỗ trợ?</h3>
+        <p>Tải app (mục phía trên) → mở app, chuyển khoản theo thông tin app hiển thị sẵn (ghi email vào nội dung CK) → nhắn email qua Zalo → nhận KEY, nhập vào app là dùng được.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;flex-shrink:0;">
+        <a class="btn btn-seal btn-lg" href="https://zalo.me/0987090293" rel="noopener">Nhắn Zalo: 0987 090 293</a>
+        <a class="btn btn-lg" href="https://www.tiktok.com/@ytbvietkieu" target="_blank" rel="noopener" style="background:var(--gold);color:#241F16;border:none;">TikTok: @ytbvietkieu</a>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;padding:18px 22px;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:12px;display:flex;gap:16px;align-items:center;">
+      <img src="qr_zalo_community.png" alt="QR nhóm cộng đồng Zalo" style="width:80px;height:80px;object-fit:contain;border-radius:6px;background:#fff;flex-shrink:0;">
+      <div style="text-align:left;font-size:14px;line-height:1.6;color:var(--ink-soft);flex:1;min-width:0;">
+        <div style="color:var(--ink);font-weight:700;">👥 Nhóm cộng đồng giao lưu, chia sẻ</div>
+        <div>Quét QR hoặc <a href="https://zalo.me/g/s119bmcgdo6fzqh09dvn" target="_blank" rel="noopener" style="color:var(--seal-strong);font-weight:700;">bấm vào đây</a> để tham gia — cộng đồng chia sẻ kinh nghiệm và quy trình làm YouTube view ngoại (đặc biệt view Nhật, Hàn, Trung).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>TTS JAPAN — phần mềm giọng đọc tiếng Nhật cho người làm kênh YouTube.</span>
+    <span>Yêu cầu: Windows 10/11 · kết nối mạng lúc cài đặt lần đầu.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var canvas = document.getElementById('wave');
+  if(!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function getAccent(){
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--seal').trim();
+    return v || '#AE3A2C';
+  }
+  function getIndigo(){
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--indigo').trim();
+    return v || '#2B4353';
+  }
+
+  var bars = 72;
+  var seeds = [];
+  for(var i=0;i<bars;i++){ seeds.push(0.25 + Math.random()*0.75); }
+
+  function resize(){
+    var rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function draw(t){
+    var w = canvas.width, h = canvas.height;
+    ctx.clearRect(0,0,w,h);
+    var gap = w / bars;
+    var barW = Math.max(1.5, gap * 0.42);
+    var accent = getAccent();
+    var indigo = getIndigo();
+    for(var i=0;i<bars;i++){
+      var phase = reduce ? 0 : t/900 + i*0.32;
+      var amp = seeds[i] * (0.55 + 0.45*Math.sin(phase));
+      var bh = Math.max(h*0.06, amp * h * 0.82);
+      var x = i*gap + gap*0.3;
+      var y = (h-bh)/2;
+      ctx.fillStyle = (i % 5 === 0) ? accent : indigo;
+      ctx.globalAlpha = 0.5 + 0.5*amp;
+      var r = Math.min(barW/2, 2.5);
+      ctx.beginPath();
+      if(ctx.roundRect){ ctx.roundRect(x, y, barW, bh, r); } else { ctx.rect(x,y,barW,bh); }
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+(function(){
+  // Đánh dấu .reveal cho các khối chính + tạo stagger nhẹ cho các item trong cùng 1 nhóm
+  var groups = [
+    '.hero-inner > *', '.wave-panel',
+    '.section-head', '.grid2 > .feature', '.flow > .flow-step',
+    '.tablewrap', '.stage-bar .stage-box', '.stage-track', '.price-card', '.cta-panel'
+  ];
+  groups.forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el, i){
+      el.classList.add('reveal');
+      el.style.setProperty('--reveal-delay', Math.min(i * 0.08, 0.4) + 's');
+    });
+  });
+
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in-view'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+})();
+
+(function(){
+  // Đồng bộ giá + số người đã mua trực tiếp từ Supabase (cùng nguồn với app TTS JAPAN) —
+  // đổi mốc/giá chỉ cần sửa SQL (hàm get_pricing_status), trang này tự vẽ lại theo, không
+  // cần sửa tay file HTML nữa. Giả định luôn có ĐÚNG 3 giai đoạn (khớp 3 ô cứng trong HTML)
+  // — nếu SQL đổi sang khác 3 giai đoạn, phải sửa lại cấu trúc HTML 3 ô này cho khớp.
+  var SUPABASE_URL = 'https://tadjuuhcagvsrztwdvuz.supabase.co';
+  var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRhZGp1dWhjYWd2c3J6dHdkdnV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3Mzg2ODYsImV4cCI6MjEwMTMxNDY4Nn0.bW7ypF5QMZtVbzv3Q_eL-NcWqXFLpPk9NIViH_4awyM';
+
+  var fmtVnd = function(n){ return Number(n).toLocaleString('vi-VN'); };
+  var liveThresholds = null; // {s1max, s2max} — set bởi applyPricing khi fetch Supabase thành công
+
+  function applyPricing(d){
+    if(!d || !Array.isArray(d.stages) || d.stages.length !== 3) return; // giữ nguyên giá tĩnh nếu dữ liệu bất thường
+    var s1 = d.stages[0], s2 = d.stages[1], s3 = d.stages[2];
+    var boxes = [
+      {box: document.getElementById('stageBox1'), price: document.getElementById('stagePrice1'), range: document.getElementById('stageRange1'), lock: null, tag: document.getElementById('stageTag1')},
+      {box: document.getElementById('stageBox2'), price: document.getElementById('stagePrice2'), range: document.getElementById('stageRange2'), lock: document.getElementById('stageLock2'), tag: null},
+      {box: document.getElementById('stageBox3'), price: document.getElementById('stagePrice3'), range: document.getElementById('stageRange3'), lock: document.getElementById('stageLock3'), tag: null}
+    ];
+    var stages = [s1, s2, s3];
+    var prevMax = 0;
+    stages.forEach(function(s, i){
+      var b = boxes[i];
+      if(b.price) b.price.textContent = fmtVnd(s.price) + 'đ';
+      if(b.range) b.range.textContent = s.max != null
+        ? (prevMax + 1) + ' – ' + s.max + ' người' + (i === 0 ? ' mua' : '')
+        : 'Từ ' + (prevMax + 1) + ' người';
+      prevMax = s.max != null ? s.max : prevMax;
+
+      var isActive = (i + 1) === d.stage;
+      if(b.box){
+        b.box.classList.toggle('is-active', isActive);
+        b.box.classList.toggle('is-locked', !isActive);
+      }
+    });
+    // Badge "ĐANG MỞ" / lớp phủ "CHƯA MỞ" — gỡ hết rồi gắn lại đúng ô đang active
+    boxes.forEach(function(b, i){
+      var isActive = (i + 1) === d.stage;
+      var existingTag = b.box ? b.box.querySelector('.stage-tag') : null;
+      var existingLock = b.box ? b.box.querySelector('.stage-lock-overlay') : null;
+      if(isActive){
+        if(existingLock) existingLock.remove();
+        if(!existingTag && b.box){
+          var t = document.createElement('div');
+          t.className = 'stage-tag';
+          t.textContent = 'ĐANG MỞ';
+          b.box.appendChild(t);
+        }
+      } else {
+        if(existingTag) existingTag.remove();
+        if(!existingLock && b.box){
+          var l = document.createElement('div');
+          l.className = 'stage-lock-overlay';
+          l.innerHTML = '<span class="stage-lock-badge">CHƯA MỞ</span>';
+          b.box.insertBefore(l, b.box.firstChild);
+        }
+      }
+    });
+
+    var badgeStage = document.getElementById('priceBadgeStage');
+    if(badgeStage) badgeStage.textContent = 'GIAI ĐOẠN ' + d.stage;
+    var struck = document.getElementById('priceStruck');
+    if(struck) struck.textContent = fmtVnd(s3.price) + 'đ'; // luôn hiện giá giai đoạn cuối làm mốc "giá gốc"
+    var cur = document.getElementById('priceCurrent');
+    if(cur) cur.textContent = fmtVnd(d.price);
+
+    var track = document.querySelector('.stage-track');
+    if(track) track.setAttribute('data-count', d.count);
+    liveThresholds = { s1max: s1.max, s2max: s2.max };
+  }
+
+  fetch(SUPABASE_URL + '/rest/v1/rpc/get_pricing_status', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_ANON_KEY
+    },
+    body: '{}'
+  }).then(function(r){ return r.json(); }).then(applyPricing).catch(function(){
+    // Mất mạng / lỗi — giữ nguyên giá tĩnh đã viết sẵn trong HTML, không chặn hiển thị trang.
+  }).finally(runTrackAnimation);
+
+  // Thanh đếm số người mua — chạy full bề rộng 3 giai đoạn, đếm dồn không dừng ở mốc cuối.
+  // Dùng mốc thật lấy từ Supabase (liveThresholds) nếu fetch thành công, không thì fallback
+  // về 100/500 mặc định ghi sẵn trong HTML.
+  function runTrackAnimation(){
+    var track = document.querySelector('.stage-track');
+    if(!track) return;
+    var STAGE2_END = liveThresholds ? liveThresholds.s2max : 500;
+    var TOTAL_SCALE = STAGE2_END * 3; // chừa khoảng hiển thị cho giai đoạn 3 (mở, không trần)
+    var target = parseInt(track.getAttribute('data-count') || '0', 10);
+    var fill = track.querySelector('.stage-track-fill');
+    var countEl = track.querySelector('.stage-count');
+    // Hiện số thật ngay lập tức (không đợi cuộn tới mới thấy) — animation đếm-lên bên dưới
+    // chỉ là hiệu ứng khi cuộn tới, tránh trường hợp số bị trống/ẩn nếu chưa cuộn xuống.
+    if(countEl) countEl.textContent = target;
+    if(fill) fill.style.width = Math.min(100, (target / TOTAL_SCALE) * 100) + '%';
+
+    function run(){
+      var pct = Math.min(100, (target / TOTAL_SCALE) * 100);
+      if(fill) fill.style.width = pct + '%';
+      if(!countEl) return;
+      var dur = 1400, start = null, from = 0;
+      function step(ts){
+        if(start === null) start = ts;
+        var p = Math.min(1, (ts - start) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        countEl.textContent = Math.round(from + (target - from) * eased);
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    if('IntersectionObserver' in window){
+      var cio = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){ run(); cio.unobserve(entry.target); }
+        });
+      }, { threshold: 0.3 });
+      cio.observe(track);
+    } else { run(); }
+  }
+})();
+</script>
